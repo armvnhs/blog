@@ -83,38 +83,25 @@ img {
 
 .masthead-inner {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: 2rem;
-  padding-block: 26px 16px;
+  padding-block: 22px;
 }
 
 .wordmark {
   display: inline-block;
-  font-size: 1.7rem;
+  font-size: 1.45rem;
   font-weight: 900;
   line-height: 1;
   color: var(--ink);
   text-decoration: none;
 }
 
-.wordmark span {
-  display: inline-block;
-  transform: translateY(2px);
-}
-
-.issue {
-  margin: 0.65rem 0 0;
-  font-size: 0.7rem;
-  font-weight: 500;
-  color: var(--muted);
-}
-
 .nav {
   display: flex;
   align-items: center;
   gap: 1.7rem;
-  padding-bottom: 0.3rem;
   font-size: 0.85rem;
   font-weight: 600;
 }
@@ -149,6 +136,7 @@ img {
   position: relative;
   display: block;
   overflow: hidden;
+  border-radius: 15px;
   background: #111;
   color: #fff;
   text-decoration: none;
@@ -287,6 +275,7 @@ img {
 
 .entry-thumb-wrap {
   overflow: hidden;
+  border-radius: 15px;
   background: var(--wash);
 }
 
@@ -351,6 +340,7 @@ img {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 8;
+  border-radius: 15px;
   object-fit: cover;
   filter: grayscale(1) contrast(1.05);
   background: var(--wash);
@@ -439,6 +429,7 @@ img {
   width: 100%;
   height: auto;
   margin: 2.2em 0;
+  border-radius: 15px;
   filter: grayscale(1) contrast(1.05);
 }
 
@@ -651,15 +642,6 @@ img {
   text-underline-offset: 4px;
 }
 
-.colophon-bottom {
-  display: flex;
-  justify-content: space-between;
-  gap: 1.5rem;
-  padding-block: 1.4rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.16);
-  font-size: 0.72rem;
-  color: #8f8f8f;
-}
 
 /* ---------- 404 ---------- */
 
@@ -766,8 +748,4 @@ img {
     grid-template-columns: 1fr;
   }
 
-  .colophon-bottom {
-    flex-direction: column;
-    gap: 0.4rem;
-  }
 }
