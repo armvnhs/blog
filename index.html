@@ -1,17 +1,42 @@
 ---
 layout: default
 ---
-<section class="intro">
-  <h1>یادداشت‌ها</h1>
-  <p>نوشته‌هایی پراکنده در طراحی، فناوری، نوشتن و زندگی. هر از چند گاهی، یک فکر که ارزش نوشتن داشت.</p>
+<section class="hero">
+  <div class="hero-main">
+    <p class="kicker">دفترچهٔ شخصی</p>
+    <h1>می‌نویسم<br>تا <span class="accent">بفهمم.</span></h1>
+    <p class="lede">{{ site.description }}</p>
+  </div>
+  <aside class="hero-side">
+    <p class="side-label">دربارهٔ این دفتر</p>
+    <p class="side-text">اینجا از طراحی، فناوری، نوشتن و سفر می‌نویسم؛ بدون عجله و بدون برنامهٔ انتشار. هر نوشته یک فکر است که به پایان رسیده.</p>
+    <a class="side-link" href="/about/">بیشتر بدانید</a>
+  </aside>
 </section>
 
-<section class="post-list">
-  {% for post in site.posts %}
-  <article class="post-item">
-    <p class="post-meta">{{ post.date_fa }}</p>
-    <h2 class="post-title"><a href="{{ post.url }}">{{ post.title }}</a></h2>
-    {% if post.description %}<p class="post-excerpt">{{ post.description }}</p>{% endif %}
-  </article>
-  {% endfor %}
+{% assign latest = site.posts.first %}
+{% if latest %}
+<a class="feature" href="{{ latest.url }}">
+  <span class="feature-label">تازه‌ترین نوشته</span>
+  <h2 class="feature-title">{{ latest.title }}</h2>
+  <p class="feature-desc">{{ latest.description }}</p>
+  <span class="feature-meta">{{ latest.date_fa }}{% if latest.tags %} — {{ latest.tags | join: '، ' }}{% endif %}</span>
+</a>
+{% endif %}
+
+<section class="posts">
+  <header class="section-head">
+    <h2>همهٔ نوشته‌ها</h2>
+    <span class="section-count">آخرین یادداشت‌ها</span>
+  </header>
+  <div class="post-grid">
+    {% for post in site.posts offset:1 %}
+    <article class="post-card">
+      <p class="card-meta">{{ post.date_fa }}</p>
+      <h3 class="card-title"><a href="{{ post.url }}">{{ post.title }}</a></h3>
+      {% if post.description %}<p class="card-desc">{{ post.description }}</p>{% endif %}
+      {% if post.tags %}<p class="card-tags">{{ post.tags | join: ' · ' }}</p>{% endif %}
+    </article>
+    {% endfor %}
+  </div>
 </section>

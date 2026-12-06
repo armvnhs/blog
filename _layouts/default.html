@@ -5,31 +5,44 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if page.title %}{{ page.title }} — {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
   <meta name="description" content="{{ page.description | default: site.description | escape }}">
-  <meta name="theme-color" content="#fdfdfc">
+  <meta name="theme-color" content="#f3f0e9">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
   <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="/feed.xml">
   <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
   <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="/">{{ site.title }}</a>
+    <div class="shell header-inner">
+      <a class="brand" href="/">{{ site.title }}<span>.</span></a>
       <nav class="nav" aria-label="ناوبری اصلی">
         <a href="/">نوشته‌ها</a>
         <a href="/archive/">آرشیو</a>
         <a href="/about/">درباره</a>
+        <a class="nav-rss" href="/feed.xml">RSS</a>
       </nav>
     </div>
   </header>
 
-  <main class="wrap">
+  <main class="shell">
     {{ content }}
   </main>
 
   <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <span>{{ site.title }}</span>
-      <a href="/feed.xml">خوراک RSS</a>
+    <div class="shell footer-top">
+      <div>
+        <a class="footer-brand" href="/">{{ site.title }}<span>.</span></a>
+        <p class="footer-desc">{{ site.description }}</p>
+      </div>
+      <nav class="footer-nav" aria-label="ناوبری پایین">
+        <a href="/">نوشته‌ها</a>
+        <a href="/archive/">آرشیو</a>
+        <a href="/about/">درباره</a>
+        <a href="/feed.xml">خوراک RSS</a>
+      </nav>
+    </div>
+    <div class="shell footer-bottom">
+      <span>ساخته‌شده با Jekyll روی GitHub Pages</span>
+      <span>محتوای این سایت آزادانه قابل خواندن و نقل است.</span>
     </div>
   </footer>
 </body>

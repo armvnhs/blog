@@ -3,21 +3,30 @@ layout: default
 ---
 <article class="post">
   <header class="post-header">
-    <p class="post-meta">{{ page.date_fa }}</p>
+    <div class="post-kicker">
+      <span>{{ page.date_fa }}</span>
+      {% if page.tags %}
+      <span class="dot">•</span>
+      <span>{{ page.tags | join: '، ' }}</span>
+      {% endif %}
+    </div>
     <h1>{{ page.title }}</h1>
-    {% if page.description %}<p class="post-deck">{{ page.description }}</p>{% endif %}
-    {% if page.tags %}
-    <ul class="tags">
-      {% for tag in page.tags %}<li>{{ tag }}</li>{% endfor %}
-    </ul>
-    {% endif %}
+    {% if page.description %}<p class="post-lede">{{ page.description }}</p>{% endif %}
   </header>
 
   <div class="prose">
     {{ content }}
   </div>
 
-  <nav class="post-nav">
-    <a href="/">بازگشت به همهٔ نوشته‌ها</a>
-  </nav>
+  <footer class="post-footer">
+    <a class="back" href="/">فهرست نوشته‌ها</a>
+    <div class="post-siblings">
+      {% if page.previous %}
+      <a href="{{ page.previous.url }}"><span>نوشتهٔ قبلی</span>{{ page.previous.title }}</a>
+      {% endif %}
+      {% if page.next %}
+      <a href="{{ page.next.url }}"><span>نوشتهٔ بعدی</span>{{ page.next.title }}</a>
+      {% endif %}
+    </div>
+  </footer>
 </article>

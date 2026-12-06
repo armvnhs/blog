@@ -4,12 +4,17 @@ title: آرشیو
 permalink: /archive/
 ---
 <section class="archive">
-  <h1>آرشیو</h1>
+  <header class="archive-head">
+    <h1>آرشیو</h1>
+    <span>همهٔ نوشته‌ها، از تازه تا قدیمی</span>
+  </header>
   <ul class="archive-list">
     {% for post in site.posts %}
     <li>
-      <span class="date">{{ post.date_fa }}</span>
-      <a href="{{ post.url }}">{{ post.title }}</a>
+      <a href="{{ post.url }}">
+        <span class="date">{{ post.date_fa }}</span>
+        <span class="title">{{ post.title }}</span>
+      </a>
     </li>
     {% endfor %}
   </ul>
