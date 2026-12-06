@@ -4,6 +4,9 @@ title: اینترنت آرام
 date: 2026-10-30
 date_fa: ۶ آبان ۱۴۰۵
 description: چرا خوراک خواندن را به شبکه‌های اجتماعی ترجیح می‌دهم.
+cover: /assets/images/pier.jpg
+cover_alt: اسکلهٔ چوبی روی آب آرام
+cover_caption: "عکس: Unsplash"
 tags: [فناوری, اینترنت]
 ---
 

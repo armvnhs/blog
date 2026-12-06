@@ -4,6 +4,9 @@ title: کمتر، اما دقیق‌تر
 date: 2026-11-28
 date_fa: ۷ آذر ۱۴۰۵
 description: مینیمالیسم حذف کردن چیزهای بد نیست؛ انتخاب کردن چیزهایی است که باید بمانند.
+cover: /assets/images/bridge.jpg
+cover_alt: پل فلزی با کابل‌های کشیده، سیاه‌وسفید
+cover_caption: "عکس: Unsplash"
 tags: [طراحی, مینیمالیسم]
 ---
 

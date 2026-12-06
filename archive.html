@@ -1,19 +1,17 @@
 ---
 layout: default
-title: آرشیو
+title: فهرست
 permalink: /archive/
 ---
 <section class="archive">
-  <header class="archive-head">
-    <h1>آرشیو</h1>
-    <span>همهٔ نوشته‌ها، از تازه تا قدیمی</span>
-  </header>
-  <ul class="archive-list">
+  <h1>فهرست</h1>
+  <ul class="index-list">
     {% for post in site.posts %}
     <li>
-      <a href="{{ post.url }}">
-        <span class="date">{{ post.date_fa }}</span>
-        <span class="title">{{ post.title }}</span>
+      <a class="index-row" href="{{ post.url }}">
+        <span class="index-title">{{ post.title }}</span>
+        <span class="index-dots"></span>
+        <span class="index-date">{{ post.date_fa }}</span>
       </a>
     </li>
     {% endfor %}

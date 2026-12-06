@@ -2,30 +2,38 @@
 layout: default
 ---
 <article class="post">
-  <header class="post-header">
-    <div class="post-kicker">
-      <span>{{ page.date_fa }}</span>
-      {% if page.tags %}
-      <span class="dot">•</span>
-      <span>{{ page.tags | join: '، ' }}</span>
-      {% endif %}
-    </div>
+  <header>
+    <p class="post-meta">
+      {{ page.date_fa }}
+      {% if page.tags %}<span class="sep">/</span>{{ page.tags | join: '، ' }}{% endif %}
+    </p>
     <h1>{{ page.title }}</h1>
     {% if page.description %}<p class="post-lede">{{ page.description }}</p>{% endif %}
   </header>
+
+  {% if page.cover %}
+  <figure class="post-figure">
+    <img src="{{ page.cover }}" alt="{{ page.cover_alt }}">
+    {% if page.cover_caption %}<figcaption>{{ page.cover_caption }}</figcaption>{% endif %}
+  </figure>
+  {% endif %}
 
   <div class="prose">
     {{ content }}
   </div>
 
-  <footer class="post-footer">
-    <a class="back" href="/">فهرست نوشته‌ها</a>
-    <div class="post-siblings">
+  <footer class="post-end">
+    {% if page.tags %}
+    <ul class="tags">
+      {% for tag in page.tags %}<li>{{ tag }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+    <div class="siblings">
       {% if page.previous %}
-      <a href="{{ page.previous.url }}"><span>نوشتهٔ قبلی</span>{{ page.previous.title }}</a>
+      <a href="{{ page.previous.url }}"><span>برگهٔ پیشین</span>{{ page.previous.title }}</a>
       {% endif %}
       {% if page.next %}
-      <a href="{{ page.next.url }}"><span>نوشتهٔ بعدی</span>{{ page.next.title }}</a>
+      <a href="{{ page.next.url }}"><span>برگهٔ بعدی</span>{{ page.next.title }}</a>
       {% endif %}
     </div>
   </footer>

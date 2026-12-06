@@ -4,6 +4,9 @@ title: وایب‌کدینگ و مرز مهارت
 date: 2026-09-18
 date_fa: ۲۶ شهریور ۱۴۰۵
 description: وقتی نوشتن کد آسان می‌شود، فهمیدنش سخت‌تر می‌شود.
+cover: /assets/images/lake.jpg
+cover_alt: مردی کنار دریاچه ایستاده است
+cover_caption: "عکس: Unsplash"
 tags: [فناوری, هوش مصنوعی]
 ---
 

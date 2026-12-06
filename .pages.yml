@@ -35,6 +35,15 @@ content:
       - name: description
         label: خلاصه
         type: text
+      - name: cover
+        label: عکس برگه
+        type: image
+      - name: cover_alt
+        label: توضیح عکس (برای دسترس‌پذیری)
+        type: string
+      - name: cover_caption
+        label: عنوان عکس / منبع
+        type: string
       - name: tags
         label: برچسب‌ها
         type: string
