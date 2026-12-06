@@ -1,0 +1,62 @@
+media:
+  - name: images
+    label: تصاویر
+    input: assets/images
+    output: /assets/images
+
+content:
+  - name: posts
+    label: نوشته‌ها
+    type: collection
+    path: _posts
+    format: yaml-frontmatter
+    filename:
+      template: "{year}-{month}-{day}-{primary}.md"
+      field: create
+    view:
+      primary: title
+      fields: [title, date, tags]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: عنوان
+        type: string
+        required: true
+      - name: date
+        label: تاریخ (میلادی)
+        type: date
+        required: true
+      - name: date_fa
+        label: تاریخ نمایشی (شمسی)
+        type: string
+        required: true
+      - name: description
+        label: خلاصه
+        type: text
+      - name: tags
+        label: برچسب‌ها
+        type: string
+        list: true
+      - name: body
+        label: متن نوشته
+        type: rich-text
+        options:
+          media: images
+
+  - name: about
+    label: صفحهٔ درباره
+    type: file
+    path: about.md
+    format: yaml-frontmatter
+    fields:
+      - name: title
+        label: عنوان
+        type: string
+        required: true
+      - name: body
+        label: متن
+        type: rich-text
+        options:
+          media: images

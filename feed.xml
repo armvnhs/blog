@@ -1,46 +1,22 @@
-<?xml version="1.0" encoding="UTF-8"?>
+---
+layout: null
+---
+<?xml version="1.0" encoding="utf-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>وبلاگ آرمان حق‌شناس</title>
-    <link>https://blog.armvnhs.ir/</link>
-    <description>نوشته‌هایی درباره طراحی، برندسازی، ابزار و زندگی.</description>
+    <title>{{ site.title | xml_escape }}</title>
+    <link>{{ site.url }}</link>
+    <description>{{ site.description | xml_escape }}</description>
     <language>fa</language>
-    <atom:link href="https://blog.armvnhs.ir/feed.xml" rel="self" type="application/rss+xml"/>
+    <atom:link href="{{ '/feed.xml' | absolute_url }}" rel="self" type="application/rss+xml" />
+    {% for post in site.posts limit:30 %}
     <item>
-      <title>چرا مینیمال بودن سخت‌تر از شلوغ بودن است</title>
-      <link>https://blog.armvnhs.ir/posts/why-minimalism.html</link>
-      <pubDate>Tue, 03 Dec 2024 00:00:00 GMT</pubDate>
-      <description>مینیمالیسم فقط حذف کردن نیست.</description>
+      <title>{{ post.title | xml_escape }}</title>
+      <link>{{ post.url | absolute_url }}</link>
+      <guid isPermaLink="true">{{ post.url | absolute_url }}</guid>
+      <pubDate>{{ post.date | date_to_rfc822 }}</pubDate>
+      <description>{{ post.description | default: post.excerpt | strip_html | xml_escape }}</description>
     </item>
-    <item>
-      <title>فرایند طراحی یک لوگو از صفر تا صد</title>
-      <link>https://blog.armvnhs.ir/posts/logo-process.html</link>
-      <pubDate>Thu, 20 Nov 2024 00:00:00 GMT</pubDate>
-      <description>از بریف تا تحویل فایل نهایی.</description>
-    </item>
-    <item>
-      <title>Vibe Coding چیست و چرا طراحان باید آن را یاد بگیرند</title>
-      <link>https://blog.armvnhs.ir/posts/vibe-coding.html</link>
-      <pubDate>Thu, 06 Nov 2024 00:00:00 GMT</pubDate>
-      <description>کد نوشتن با حس و حال.</description>
-    </item>
-    <item>
-      <title>تایپوگرافی فارسی: فونت‌هایی که هر طراح باید بشناسد</title>
-      <link>https://blog.armvnhs.ir/posts/typography-persian.html</link>
-      <pubDate>Thu, 23 Oct 2024 00:00:00 GMT</pubDate>
-      <description>از وزیر و ایران‌سنس تا وزیرمتن.</description>
-    </item>
-    <item>
-      <title>چگونه یک بریف خوب از مشتری بگیریم</title>
-      <link>https://blog.armvnhs.ir/posts/client-brief.html</link>
-      <pubDate>Thu, 10 Oct 2024 00:00:00 GMT</pubDate>
-      <description>سوالاتی که قبل از شروع طراحی باید بپرسی.</description>
-    </item>
-    <item>
-      <title>طراحی در اصفهان: بین کاشی و کد</title>
-      <link>https://blog.armvnhs.ir/posts/isfahan.html</link>
-      <pubDate>Sat, 27 Sep 2024 00:00:00 GMT</pubDate>
-      <description>زندگی و کار در شهری که معماری و طراحی در DNA آن است.</description>
-    </item>
+    {% endfor %}
   </channel>
 </rss>

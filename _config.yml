@@ -1,0 +1,29 @@
+title: یادداشت‌ها
+description: نوشته‌هایی پراکنده در طراحی، فناوری، نوشتن و زندگی
+lang: fa
+url: https://blog.armvnhs.ir
+baseurl: ""
+timezone: Asia/Tehran
+
+permalink: /:year/:month/:title/
+markdown: kramdown
+
+kramdown:
+  input: GFM
+  hard_wrap: false
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: page
+
+exclude:
+  - .pages.yml
+  - README.md
