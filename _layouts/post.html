@@ -13,7 +13,7 @@ layout: default
 
   {% if page.cover %}
   <figure class="post-figure">
-    <img src="{{ page.cover }}" alt="{{ page.cover_alt }}">
+    <img src="{{ page.cover }}" alt="{{ page.cover_alt }}" onerror="this.closest('figure').style.display='none'">
     {% if page.cover_caption %}<figcaption>{{ page.cover_caption }}</figcaption>{% endif %}
   </figure>
   {% endif %}

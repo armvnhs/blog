@@ -6,8 +6,9 @@ layout: default
 <section class="lead">
   <a class="lead-link" href="{{ latest.url }}">
     {% if latest.cover %}<img class="lead-img" src="{{ latest.cover }}" alt="{{ latest.cover_alt }}">{% endif %}
+    <span class="lead-stamp">{{ latest.date_fa }}</span>
     <div class="lead-body">
-      <p class="lead-kicker">برگهٔ تازه — {{ latest.date_fa }}</p>
+      <p class="lead-kicker">برگهٔ تازه</p>
       <h1 class="lead-title">{{ latest.title }}</h1>
       <p class="lead-desc">{{ latest.description }}</p>
       <span class="lead-more">باز کردن برگه</span>
@@ -16,6 +17,7 @@ layout: default
 </section>
 {% endif %}
 
+{% if site.posts.size > 1 %}
 <section class="entries">
   <header class="entries-head">
     <h2>برگه‌های پیشین</h2>
@@ -32,7 +34,7 @@ layout: default
         </span>
         {% if post.cover %}
         <span class="entry-thumb-wrap">
-          <img class="entry-thumb" src="{{ post.cover }}" alt="{{ post.cover_alt }}" loading="lazy">
+          <img class="entry-thumb" src="{{ post.cover }}" alt="{{ post.cover_alt }}" loading="lazy" onerror="this.closest('.entry-thumb-wrap').style.display='none'">
         </span>
         {% endif %}
       </a>
@@ -40,3 +42,9 @@ layout: default
     {% endfor %}
   </ol>
 </section>
+{% endif %}
+{% if site.posts.size == 0 %}
+<section class="entries">
+  <p class="empty-note">هنوز نوشته‌ای منتشر نشده است.</p>
+</section>
+{% endif %}

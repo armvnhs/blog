@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if page.title %}{{ page.title }} — {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
   <meta name="description" content="{{ page.description | default: site.description | escape }}">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#f8f2e7">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
   <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="/feed.xml">
   <link rel="icon" type="image/png" href="/assets/favicon.png">
@@ -15,7 +15,7 @@
 <body>
   <header class="masthead">
     <div class="shell masthead-inner">
-      <a class="wordmark" href="/">{{ site.title }}</a>
+      <a class="wordmark" href="/"><span class="mark" aria-hidden="true">✳</span>{{ site.title }}</a>
       <nav class="nav" aria-label="ناوبری اصلی">
         <a href="/">صفحه اصلی</a>
         <a href="/archive/">فهرست</a>
