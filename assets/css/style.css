@@ -692,14 +692,19 @@ img {
   padding-top: 14px;
   border-top: 1px solid var(--line);
   font-family: var(--mono);
-  font-size: 0.63rem;
-  letter-spacing: 0.05em;
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
   color: var(--soft);
 }
 
 .foot-bottom .ico {
   margin-inline-end: 0.3rem;
   font-size: 1.1em;
+}
+
+.foot-time,
+.foot-geo {
+  white-space: nowrap;
 }
 
 .foot-bottom b {
