@@ -1,50 +1,31 @@
 ---
 layout: default
 ---
-{% assign latest = site.posts.first %}
-{% if latest %}
-<section class="lead">
-  <a class="lead-link" href="{{ latest.url }}">
-    {% if latest.cover %}<img class="lead-img" src="{{ latest.cover }}" alt="{{ latest.cover_alt }}">{% endif %}
-    <span class="lead-stamp">{{ latest.date_fa }}</span>
-    <div class="lead-body">
-      <p class="lead-kicker">برگهٔ تازه</p>
-      <h1 class="lead-title">{{ latest.title }}</h1>
-      <p class="lead-desc">{{ latest.description }}</p>
-      <span class="lead-more">باز کردن برگه</span>
-    </div>
-  </a>
-</section>
-{% endif %}
+{% if site.posts.size > 0 %}
+<section class="feed">
+  <div class="feed-head">
+    <span class="kicker">// نوشته‌ها</span>
+    <span class="kicker-mark" aria-hidden="true"></span>
+  </div>
 
-{% if site.posts.size > 1 %}
-<section class="entries">
-  <header class="entries-head">
-    <h2>برگه‌های پیشین</h2>
-    <span>از تازه به قدیمی</span>
-  </header>
-  <ol class="entry-list">
-    {% for post in site.posts offset:1 %}
-    <li class="entry">
-      <a class="entry-link" href="{{ post.url }}">
-        <span>
-          <span class="entry-meta">{{ post.date_fa }}{% if post.tags %} — {{ post.tags | join: '، ' }}{% endif %}</span>
-          <span class="entry-title">{{ post.title }}</span>
-          {% if post.description %}<span class="entry-desc">{{ post.description }}</span>{% endif %}
-        </span>
-        {% if post.cover %}
-        <span class="entry-thumb-wrap">
-          <img class="entry-thumb" src="{{ post.cover }}" alt="{{ post.cover_alt }}" loading="lazy" onerror="this.closest('.entry-thumb-wrap').style.display='none'">
-        </span>
-        {% endif %}
-      </a>
-    </li>
-    {% endfor %}
-  </ol>
+  {% assign current_year = "" %}
+  {% for post in site.posts %}
+    {% assign year = post.date | date: "%Y" %}
+    {% if year != current_year %}
+      {% assign current_year = year %}
+      <div class="year-group">
+        <span class="year-label">{{ year }}</span>
+        <span class="year-ghost" aria-hidden="true">{{ year | slice: 2, 2 }}</span>
+      </div>
+    {% endif %}
+    <a class="post-row" href="{{ post.url }}">
+      <span class="post-thumb" aria-hidden="true">{% if post.cover %}<img src="{{ post.cover }}" alt="" loading="lazy" onerror="this.remove()">{% endif %}</span>
+      <span class="post-title">{{ post.title }}</span>
+      <span class="post-leader" aria-hidden="true"></span>
+      <span class="post-date">{{ post.date | date: "%m/%d" }}</span>
+    </a>
+  {% endfor %}
 </section>
-{% endif %}
-{% if site.posts.size == 0 %}
-<section class="entries">
-  <p class="empty-note">هنوز نوشته‌ای منتشر نشده است.</p>
-</section>
+{% else %}
+<p class="empty-note">هنوز نوشته‌ای منتشر نشده است.</p>
 {% endif %}

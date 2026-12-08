@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if page.title %}{{ page.title }} — {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
   <meta name="description" content="{{ page.description | default: site.description | escape }}">
-  <meta name="theme-color" content="#f8f2e7">
+  <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
   <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="/feed.xml">
   <link rel="icon" type="image/png" href="/assets/favicon.png">
@@ -13,35 +13,65 @@
   <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
-  <header class="masthead">
-    <div class="shell masthead-inner">
-      <a class="wordmark" href="/"><span class="mark" aria-hidden="true">✳</span>{{ site.title }}</a>
-      <nav class="nav" aria-label="ناوبری اصلی">
-        <a href="/">صفحه اصلی</a>
+  <div class="page-frame">
+    <header class="site-head">
+      <a class="brand" href="/"><span class="mark" aria-hidden="true">✳</span>{{ site.title }}</a>
+      <nav class="site-nav" aria-label="ناوبری اصلی">
+        <a href="/">نوشته‌ها</a>
         <a href="/archive/">فهرست</a>
         <a href="/about/">درباره</a>
         <a class="nav-rss" href="/feed.xml">RSS</a>
       </nav>
-    </div>
-  </header>
+    </header>
 
-  <main class="shell">
-    {{ content }}
-  </main>
+    <main class="main">
+      {{ content }}
+    </main>
 
-  <footer class="colophon">
-    <div class="shell colophon-top">
-      <div>
-        <a class="colophon-brand" href="/">{{ site.title }}</a>
-        <p class="colophon-desc">{{ site.description }}</p>
+    <footer class="site-foot">
+      <div class="foot-grid">
+        <div class="foot-col foot-brand">
+          <p class="foot-copy">© ۱۴۰۵ {{ site.title }}</p>
+          <p class="foot-note">{{ site.description }}</p>
+        </div>
+        <div class="foot-col">
+          <h2 class="foot-label">تماس</h2>
+          <ul>
+            <li><a href="https://armvnhs.ir" target="_blank" rel="noopener">وب‌سایت<span class="arrow" aria-hidden="true">↗</span></a></li>
+            <li><a href="/feed.xml">خوراک RSS<span class="arrow" aria-hidden="true">↗</span></a></li>
+            <li><a href="/about/">دربارهٔ من</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h2 class="foot-label">فهرست</h2>
+          <ul>
+            <li><a href="/">نوشته‌ها</a></li>
+            <li><a href="/archive/">همهٔ برگه‌ها</a></li>
+            <li><a href="/about/">درباره</a></li>
+          </ul>
+        </div>
       </div>
-      <nav class="colophon-nav" aria-label="ناوبری پایین">
-        <a href="/">همهٔ برگه‌ها</a>
-        <a href="/archive/">فهرست کامل</a>
-        <a href="/about/">دربارهٔ دفتر</a>
-        <a href="/feed.xml">خوراک RSS</a>
-      </nav>
-    </div>
-  </footer>
+      <div class="foot-bottom">
+        <span class="foot-time"><span class="ico" aria-hidden="true">◷</span>تهران <b id="local-clock">—</b></span>
+        <span class="foot-geo" dir="ltr"><span class="ico" aria-hidden="true">◎</span>32.65° N · 51.67° E</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var el = document.getElementById("local-clock");
+      if (!el || !window.Intl) return;
+      var fmt = new Intl.DateTimeFormat("fa-IR", {
+        timeZone: "Asia/Tehran",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false
+      });
+      function tick() { el.textContent = fmt.format(new Date()); }
+      tick();
+      setInterval(tick, 20000);
+    })();
+  </script>
 </body>
 </html>

@@ -4,16 +4,26 @@ title: فهرست
 permalink: /archive/
 ---
 <section class="archive">
-  <h1>فهرست</h1>
-  <ul class="index-list">
-    {% for post in site.posts %}
-    <li>
-      <a class="index-row" href="{{ post.url }}">
-        <span class="index-title">{{ post.title }}</span>
-        <span class="index-dots"></span>
-        <span class="index-date">{{ post.date_fa }}</span>
-      </a>
-    </li>
-    {% endfor %}
-  </ul>
+  <div class="feed-head">
+    <span class="kicker">// فهرست</span>
+    <span class="kicker-mark" aria-hidden="true"></span>
+  </div>
+
+  {% assign current_year = "" %}
+  {% for post in site.posts %}
+    {% assign year = post.date | date: "%Y" %}
+    {% if year != current_year %}
+      {% assign current_year = year %}
+      <div class="year-group">
+        <span class="year-label">{{ year }}</span>
+        <span class="year-ghost" aria-hidden="true">{{ year | slice: 2, 2 }}</span>
+      </div>
+    {% endif %}
+    <a class="post-row" href="{{ post.url }}">
+      <span class="post-thumb" aria-hidden="true">{% if post.cover %}<img src="{{ post.cover }}" alt="" loading="lazy" onerror="this.remove()">{% endif %}</span>
+      <span class="post-title">{{ post.title }}</span>
+      <span class="post-leader" aria-hidden="true"></span>
+      <span class="post-date">{{ post.date | date: "%m/%d" }}</span>
+    </a>
+  {% endfor %}
 </section>
