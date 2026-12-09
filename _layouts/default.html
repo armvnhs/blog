@@ -16,9 +16,8 @@
   </script>
   <title>{% if page.title %}{{ page.title }} — {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
   <meta name="description" content="{{ page.description | default: site.description | escape }}">
-  <meta name="theme-color" content="#edf0f1">
+  <meta name="theme-color" content="#eef0ef">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
-  <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="/feed.xml">
   <link rel="icon" type="image/png" href="/assets/favicon.png">
   <link rel="apple-touch-icon" href="/assets/favicon.png">
   <link rel="preload" href="/assets/fonts/vazirmatn-arabic.woff2" as="font" type="font/woff2" crossorigin>
@@ -28,16 +27,15 @@
 <body>
   <header class="site-head">
     <div class="wrap">
-        <a class="brand" href="/">
-          <span class="mark" aria-hidden="true">آ</span>
-          <span>{{ site.title }}</span>
-        </a>
-        <nav class="site-nav" aria-label="ناوبری اصلی">
-          <a href="/"{% if page.url == "/" %} aria-current="page"{% endif %}>نوشته‌ها</a>
-          <a href="/archive/"{% if page.url == "/archive/" %} aria-current="page"{% endif %}>فهرست</a>
-          <a href="/about/"{% if page.url == "/about/" %} aria-current="page"{% endif %}>درباره</a>
-          <a class="nav-rss" href="/feed.xml">RSS</a>
-        </nav>
+      <a class="brand" href="/">
+        <span class="mark" aria-hidden="true">آ</span>
+        <span>{{ site.title }}</span>
+      </a>
+      <nav class="site-nav" aria-label="ناوبری اصلی">
+        <a href="/"{% if page.url == "/" %} aria-current="page"{% endif %}>نوشته‌ها</a>
+        <a href="/archive/"{% if page.url == "/archive/" %} aria-current="page"{% endif %}>فهرست</a>
+        <a href="/search/"{% if page.url == "/search/" %} aria-current="page"{% endif %}>جستجو</a>
+      </nav>
       <button class="theme-toggle" type="button" aria-label="تغییر روشنایی" title="تغییر روشنایی">
         <span class="moon" aria-hidden="true">☾</span>
         <span class="sun" aria-hidden="true">☀</span>
@@ -57,19 +55,11 @@
           <p class="foot-note">{{ site.description }}</p>
         </div>
         <div class="foot-col">
-          <h2 class="foot-label">تماس</h2>
-          <ul>
-            <li><a href="https://armvnhs.ir" target="_blank" rel="noopener">وب‌سایت<span class="arrow" aria-hidden="true">↗</span></a></li>
-            <li><a href="/feed.xml">خوراک RSS<span class="arrow" aria-hidden="true">↗</span></a></li>
-            <li><a href="/about/">دربارهٔ من</a></li>
-          </ul>
-        </div>
-        <div class="foot-col">
           <h2 class="foot-label">فهرست</h2>
           <ul>
             <li><a href="/">نوشته‌ها</a></li>
             <li><a href="/archive/">همهٔ برگه‌ها</a></li>
-            <li><a href="/about/">درباره</a></li>
+            <li><a href="/search/">جستجو</a></li>
           </ul>
         </div>
       </div>

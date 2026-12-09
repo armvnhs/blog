@@ -1,0 +1,109 @@
+---
+layout: default
+title: جستجو
+permalink: /search/
+---
+<section class="search-page">
+  <h1 class="search-title">جستجو</h1>
+  <form class="search-field" role="search" onsubmit="return false">
+    <input id="q" type="search" placeholder="عنوان، برچسب یا متن…" autocomplete="off" aria-label="جستجو">
+    <span class="latin" id="count" aria-live="polite"></span>
+  </form>
+  <p class="search-hint">حروف «ی» و «ک» یکسان در نظر گرفته می‌شوند.</p>
+  <div id="results" class="search-results"></div>
+</section>
+
+<script>
+  (function () {
+    var input = document.getElementById("q");
+    var results = document.getElementById("results");
+    var count = document.getElementById("count");
+    var posts = [];
+
+    function normalize(value) {
+      return (value || "")
+        .toLowerCase()
+        .replace(/ي/g, "ی")
+        .replace(/ك/g, "ک")
+        .replace(/[\u200c\u200f\u200e]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function snippet(text, needle) {
+      var at = text.indexOf(needle);
+      if (at < 0) return text.slice(0, 110);
+      var start = Math.max(0, at - 45);
+      var end = Math.min(text.length, at + needle.length + 65);
+      return (start > 0 ? "… " : "") + text.slice(start, end) + (end < text.length ? " …" : "");
+    }
+
+    function render(list, query) {
+      results.textContent = "";
+      count.textContent = list.length ? list.length + " نتیجه" : "";
+      if (!list.length) {
+        var empty = document.createElement("p");
+        empty.className = "no-results";
+        empty.textContent = "چیزی پیدا نشد. عبارت کوتاه‌تری امتحان کنید.";
+        results.appendChild(empty);
+        return;
+      }
+      list.forEach(function (post) {
+        var a = document.createElement("a");
+        a.className = "result";
+        a.href = post.url;
+
+        var title = document.createElement("h3");
+        title.textContent = post.title;
+        a.appendChild(title);
+
+        var meta = document.createElement("span");
+        meta.className = "rmeta";
+        meta.textContent = post.date_fa || post.date;
+        a.appendChild(meta);
+
+        var snip = document.createElement("span");
+        snip.className = "snippet";
+        snip.textContent = snippet(post.text, query);
+        a.appendChild(snip);
+
+        results.appendChild(a);
+      });
+    }
+
+    function run() {
+      var query = normalize(input.value);
+      if (!query) {
+        results.textContent = "";
+        count.textContent = posts.length ? posts.length + " برگه" : "";
+        return;
+      }
+      var found = posts
+        .map(function (post) {
+          var hay = normalize(post.title + " " + post.tags + " " + post.text);
+          var score = normalize(post.title).indexOf(query) > -1 ? 2 : (hay.indexOf(query) > -1 ? 1 : 0);
+          return { post: post, score: score };
+        })
+        .filter(function (item) { return item.score > 0; })
+        .sort(function (a, b) { return b.score - a.score; })
+        .map(function (item) { return item.post; });
+      render(found, query);
+    }
+
+    fetch("/search.json")
+      .then(function (res) { return res.json(); })
+      .then(function (data) {
+        posts = data;
+        count.textContent = posts.length + " برگه";
+        var params = new URLSearchParams(window.location.search);
+        var q = params.get("q");
+        if (q) { input.value = q; run(); } else { input.focus(); }
+      })
+      .catch(function () {
+        count.textContent = "";
+        results.innerHTML = '<p class="no-results">جستجو در دسترس نیست.</p>';
+      });
+
+    input.addEventListener("input", run);
+  })();
+</script>

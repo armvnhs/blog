@@ -2,11 +2,16 @@
 layout: default
 ---
 <article class="post">
+  <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+
   <header class="post-head">
-    <p class="post-meta">
-      <span class="meta-pill">{{ page.date | date: "%Y / %m / %d" }}</span>
-      {% if page.tags %}<span class="meta-pill tags">{{ page.tags | join: " · " }}</span>{% endif %}
-    </p>
+    <div class="post-kicker">
+      <span>{{ page.date_fa | default: page.date }}</span>
+      {% if page.tags %}
+      <span class="sep">·</span>
+      <span>{{ page.tags | join: " · " }}</span>
+      {% endif %}
+    </div>
     <h1>{{ page.title }}</h1>
     {% if page.description %}<p class="post-desc">{{ page.description }}</p>{% endif %}
   </header>
@@ -18,18 +23,22 @@ layout: default
   </figure>
   {% endif %}
 
+  <div class="post-layout">
   <div class="post-body">
     <div class="prose">
       {{ content }}
     </div>
 
     <footer class="post-foot">
+      <div class="post-end" aria-hidden="true">✦</div>
+
       {% if page.tags %}
-      <ul class="tag-list">
-        {% for tag in page.tags %}<li>{{ tag }}</li>{% endfor %}
-      </ul>
+      <div class="post-tags">
+        {% for tag in page.tags %}<span>{{ tag }}</span>{% unless forloop.last %}<span class="sep">/</span>{% endunless %}{% endfor %}
+      </div>
       {% endif %}
-      <nav class="post-nav" aria-label="برگه‌های دیگر">
+
+      <nav class="post-nav" aria-label="برگه‌های دیگر" style="margin-top:18px">
         {% if page.next %}
         <a class="post-nav-item" href="{{ page.next.url }}">
           <span class="post-nav-label">بعدی</span>
@@ -45,4 +54,51 @@ layout: default
       </nav>
     </footer>
   </div>
+
+    <aside class="post-aside" aria-label="فهرست برگه">
+      <p class="aside-label">در این برگه</p>
+      <ol id="toc"></ol>
+      <p class="aside-time"><span id="read-time">—</span> دقیقه خواندن</p>
+    </aside>
+  </div>
 </article>
+
+<script>
+  (function () {
+    var bar = document.getElementById("progress-bar");
+    if (!bar) return;
+    function update() {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var ratio = max > 0 ? window.scrollY / max : 0;
+      bar.style.width = Math.min(100, Math.max(0, ratio * 100)) + "%";
+    }
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+  })();
+
+  (function () {
+    var toc = document.getElementById("toc");
+    var aside = document.querySelector(".post-aside");
+    var prose = document.querySelector(".prose");
+    if (!toc || !aside || !prose) return;
+
+    var heads = prose.querySelectorAll("h2");
+    if (!heads.length) { aside.remove(); return; }
+
+    heads.forEach(function (head, i) {
+      if (!head.id) head.id = "section-" + (i + 1);
+      var li = document.createElement("li");
+      var a = document.createElement("a");
+      a.href = "#" + head.id;
+      a.textContent = head.textContent;
+      li.appendChild(a);
+      toc.appendChild(li);
+    });
+
+    var words = prose.textContent.trim().split(/\s+/).length;
+    var minutes = Math.max(1, Math.round(words / 200));
+    var rt = document.getElementById("read-time");
+    if (rt) rt.textContent = minutes;
+  })();
+</script>
