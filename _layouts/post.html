@@ -2,15 +2,10 @@
 layout: default
 ---
 <article class="post">
-  <div class="feed-head">
-    <span class="kicker"><span class="kicker-dot" aria-hidden="true"></span>برگه</span>
-    <span class="kicker-mark" aria-hidden="true"></span>
-  </div>
-
   <header class="post-head">
     <p class="post-meta">
-      <span class="meta-pill">{{ page.date | date: "%Y/%m/%d" }}</span>
-      {% if page.tags %}<span class="meta-pill">{{ page.tags | join: " · " }}</span>{% endif %}
+      <span class="meta-pill">{{ page.date | date: "%Y / %m / %d" }}</span>
+      {% if page.tags %}<span class="meta-pill tags">{{ page.tags | join: " · " }}</span>{% endif %}
     </p>
     <h1>{{ page.title }}</h1>
     {% if page.description %}<p class="post-desc">{{ page.description }}</p>{% endif %}
@@ -18,34 +13,36 @@ layout: default
 
   {% if page.cover %}
   <figure class="post-cover">
-    <img src="{{ page.cover }}" alt="{{ page.cover_alt }}" onerror="this.closest('figure').remove()">
+    <img src="{{ page.cover }}" alt="{{ page.cover_alt | escape }}" onerror="this.closest('figure').remove()">
     {% if page.cover_caption %}<figcaption>{{ page.cover_caption }}</figcaption>{% endif %}
   </figure>
   {% endif %}
 
-  <div class="prose">
-    {{ content }}
-  </div>
+  <div class="post-body">
+    <div class="prose">
+      {{ content }}
+    </div>
 
-  <footer class="post-foot">
-    {% if page.tags %}
-    <ul class="tag-list">
-      {% for tag in page.tags %}<li>{{ tag }}</li>{% endfor %}
-    </ul>
-    {% endif %}
-    <nav class="post-nav" aria-label="برگه‌های دیگر">
-      {% if page.next %}
-      <a class="post-nav-item" href="{{ page.next.url }}">
-        <span class="post-nav-label">بعدی</span>
-        <span class="post-nav-title">{{ page.next.title }}</span>
-      </a>
+    <footer class="post-foot">
+      {% if page.tags %}
+      <ul class="tag-list">
+        {% for tag in page.tags %}<li>{{ tag }}</li>{% endfor %}
+      </ul>
       {% endif %}
-      {% if page.previous %}
-      <a class="post-nav-item" href="{{ page.previous.url }}">
-        <span class="post-nav-label">پیشین</span>
-        <span class="post-nav-title">{{ page.previous.title }}</span>
-      </a>
-      {% endif %}
-    </nav>
-  </footer>
+      <nav class="post-nav" aria-label="برگه‌های دیگر">
+        {% if page.next %}
+        <a class="post-nav-item" href="{{ page.next.url }}">
+          <span class="post-nav-label">بعدی</span>
+          <span class="post-nav-title">{{ page.next.title }}</span>
+        </a>
+        {% endif %}
+        {% if page.previous %}
+        <a class="post-nav-item" href="{{ page.previous.url }}">
+          <span class="post-nav-label">پیشین</span>
+          <span class="post-nav-title">{{ page.previous.title }}</span>
+        </a>
+        {% endif %}
+      </nav>
+    </footer>
+  </div>
 </article>
