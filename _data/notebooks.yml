@@ -1,0 +1,20 @@
+- id: design
+  title: طراحی
+  note: فرم، حروف و چیزهایی که باید حذف شوند.
+  num: "۰۱"
+  tone: design
+- id: code
+  title: کد و فناوری
+  note: ابزارها، هوش مصنوعی و اینترنتی که آرام‌تر است.
+  num: "۰۲"
+  tone: code
+- id: writing
+  title: نوشتن
+  note: پیش‌نویس‌ها، جمله‌های ناتمام و عادت نوشتن.
+  num: "۰۳"
+  tone: writing
+- id: travel
+  title: سفر
+  note: شهرها و راه‌هایی که ارزش برگشتن دارند.
+  num: "۰۴"
+  tone: travel

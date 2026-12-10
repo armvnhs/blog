@@ -2,93 +2,153 @@
 layout: default
 ---
 {% if site.posts.size > 0 %}
-{% assign feature = site.posts.first %}
+{% assign latest = site.posts.first %}
 <section class="hero">
-  <span class="tag"><span class="dot" aria-hidden="true"></span><span>{{ site.posts.size }}</span> نوشته، از شهریور ۱۴۰۵</span>
-  <h1>چیزهایی که<br><span class="hl">ارزش نوشتن</span> دارند.</h1>
+  <span class="tag"><span class="dot" aria-hidden="true"></span>{{ site.posts.size }} نوشته در {{ site.data.notebooks.size }} دفتر</span>
+  <h1>هر موضوع،<br><span class="hl">یک دفتر</span> دارد.</h1>
+  <p class="lead">دفتر را از قفسه بردار، باز کن و نوشته‌های همان موضوع را بخوان.</p>
 </section>
 
-<section class="grid">
-  <a class="card feat" href="{{ feature.url }}">
-    <div class="card-media">
-      {% if feature.cover %}<img src="{{ feature.cover }}" alt="{{ feature.cover_alt | escape }}" fetchpriority="high">{% endif %}
-      <span class="badge">تازه</span>
-      <span class="card-date">{{ feature.date | date: "%Y — %m — %d" }}</span>
-    </div>
-    <div class="pad">
-      {% if feature.tags %}<span class="chip">{{ feature.tags.first }}</span>{% endif %}
-      <h3>{{ feature.title }}</h3>
-      {% if feature.description %}<p class="ex">{{ feature.description }}</p>{% endif %}
-      <div class="meta-row">
-        <span>{{ feature.date_fa | default: feature.date }}</span>
-      </div>
-    </div>
-  </a>
-
-  <div class="card search-card">
-    <div class="pad">
-      <h4>جستجو در نوشته‌ها</h4>
-      <p>در عنوان، برچسب و متن همهٔ برگه‌ها.</p>
-      <form class="mini-search" action="/search/" method="get" role="search">
-        <input type="search" name="q" placeholder="مثلاً تایپوگرافی" aria-label="جستجو">
-        <button type="submit" aria-label="جستجو">→</button>
-      </form>
-      <div class="tag-links">
-        <span class="label">برچسب‌ها</span>
-        <a class="chip" href="/search/?q=%D8%B7%D8%B1%D8%A7%D8%AD%DB%8C">طراحی</a>
-        <a class="chip" href="/search/?q=%D8%AA%D8%A7%DB%8C%D9%BE%D9%88%DA%AF%D8%B1%D8%A7%D9%81%DB%8C">تایپوگرافی</a>
-        <a class="chip" href="/search/?q=%D9%81%D9%86%D8%A7%D9%88%D8%B1%DB%8C">فناوری</a>
-        <a class="chip" href="/search/?q=%D9%86%D9%88%D8%B4%D8%AA%D9%86">نوشتن</a>
-        <a class="chip" href="/search/?q=%D8%B3%D9%81%D8%B1">سفر</a>
-        <a class="chip" href="/search/?q=%D9%85%DB%8C%D9%86%DB%8C%D9%85%D8%A7%D9%84%DB%8C%D8%B3%D9%85">مینیمالیسم</a>
-      </div>
-      <div class="mini-links">
-        <a href="/archive/">فهرست نوشته‌ها<span aria-hidden="true">←</span></a>
-      </div>
-    </div>
+<section class="desk">
+  <div class="desk-top">
+    <span class="desk-label">قفسهٔ دفترها</span>
+    <a class="all" href="/archive/">همهٔ برگه‌ها ←</a>
+    <form class="desk-search" action="/search/" method="get" role="search">
+      <input type="search" name="q" placeholder="جستجو در همهٔ دفترها" aria-label="جستجو">
+      <button type="submit" aria-label="جستجو">←</button>
+    </form>
   </div>
 
-  {% for post in site.posts offset:1 limit:3 %}
-  <a class="card post-card" href="{{ post.url }}">
-    <div class="card-media">
-      {% if post.cover %}<img src="{{ post.cover }}" alt="{{ post.cover_alt | escape }}" loading="lazy">{% endif %}
-    </div>
-    <div class="pad">
-      <h3>{{ post.title }}</h3>
-      <div class="meta-row">
-        {% if post.tags %}<span class="chip">{{ post.tags.first }}</span>{% endif %}
-        <span class="date">{{ post.date_fa | default: post.date }}</span>
+  <div class="shelf" id="shelf">
+    {% for nb in site.data.notebooks %}
+    {% assign items = site.posts | where: "notebook", nb.id %}
+    <button class="book" type="button" data-tone="{{ nb.tone }}" data-book="{{ nb.id }}"
+            aria-expanded="false" aria-controls="spread-{{ nb.id }}">
+      <span class="book-spine" aria-hidden="true"></span>
+      <span class="book-tab" aria-hidden="true">{{ nb.num }}</span>
+      <span class="book-label">
+        <span class="book-name">{{ nb.title }}</span>
+        <span class="book-count">{{ items.size }} نوشته</span>
+      </span>
+      <span class="book-foot"><span class="fa">دفتر</span><span>۱۴۰۵</span></span>
+    </button>
+    {% endfor %}
+  </div>
+
+  <p class="desk-hint">روی جلد هر دفتر بزن تا باز شود. بعد یکی از برگه‌ها را انتخاب کن.</p>
+
+  <div class="spreads">
+    {% for nb in site.data.notebooks %}
+    {% assign items = site.posts | where: "notebook", nb.id %}
+    <div class="spread" id="spread-{{ nb.id }}" data-tone="{{ nb.tone }}" hidden>
+      <div class="page page-cover">
+        <span class="cover-stamp">دفتر {{ nb.num }} · {{ items.size }} نوشته</span>
+        <h2 class="cover-title">{{ nb.title }}</h2>
+        <p class="cover-note">{{ nb.note }}</p>
+        <div class="cover-foot">
+          <span class="cover-latest">{% if items.first %}آخرین برگه: {{ items.first.date_fa | default: items.first.date }}{% endif %}</span>
+          <button class="cover-close" type="button" data-close>بستن دفتر</button>
+        </div>
+      </div>
+      <div class="page page-list">
+        <p class="page-kicker">فهرست برگه‌ها</p>
+        {% if items.size > 0 %}
+        <ul class="entry-list">
+          {% for post in items %}
+          <li>
+            <a class="entry" href="{{ post.url }}">
+              <span class="entry-bullet" aria-hidden="true"></span>
+              <span class="entry-title">{{ post.title }}</span>
+              <span class="entry-date">{{ post.date_fa | default: post.date }}</span>
+              <i class="entry-mark" aria-hidden="true"></i>
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+        {% else %}
+        <p class="page-empty">این دفتر هنوز برگه‌ای ندارد.</p>
+        {% endif %}
       </div>
     </div>
-  </a>
-  {% endfor %}
-
-  {% if site.posts.size > 4 %}
-  <div class="card list-card">
-    <div class="pad">
-      <div class="list-head">
-        <span>پیش از این</span>
-        <a href="/archive/">همهٔ نوشته‌ها ←</a>
-      </div>
-      {% for post in site.posts offset:4 limit:3 %}
-      <a class="lrow" href="{{ post.url }}">
-        <span class="n">{{ forloop.index | plus: 4 }}</span>
-        <span class="t">{{ post.title }}</span>
-        <span class="d">{{ post.date | date: "%Y · %m · %d" }}</span>
-      </a>
-      {% endfor %}
-    </div>
+    {% endfor %}
   </div>
-  {% endif %}
 
-  <div class="card cta-card">
-    <div class="pad">
-      <h4>آرشیو کامل</h4>
-      <p>{{ site.posts.size }} برگه، به ترتیب زمان.</p>
-      <a class="btn" href="/archive/">همهٔ نوشته‌ها</a>
-    </div>
-  </div>
+  <p class="desk-latest">تازه‌ترین برگه: <a href="{{ latest.url }}">{{ latest.title }}</a> <span>{{ latest.date_fa | default: latest.date }}</span></p>
+
+  <noscript><p class="desk-hint">برای دیدن برگه‌ها بدون جاوااسکریپت از <a href="/archive/">فهرست</a> استفاده کن.</p></noscript>
 </section>
+
+<script>
+  (function () {
+    var shelf = document.getElementById("shelf");
+    if (!shelf) return;
+    var books = Array.prototype.slice.call(shelf.querySelectorAll(".book"));
+    var spreads = Array.prototype.slice.call(document.querySelectorAll(".spread"));
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var current = null;
+
+    function closeAll() {
+      spreads.forEach(function (s) { s.hidden = true; s.classList.remove("is-open"); });
+      books.forEach(function (b) {
+        b.classList.remove("is-picked");
+        b.setAttribute("aria-expanded", "false");
+      });
+      shelf.classList.remove("has-open");
+      current = null;
+    }
+
+    function open(book) {
+      if (current === book) { closeAll(); return; }
+      if (current) closeAll();
+      current = book;
+      book.classList.add("is-picked");
+      book.setAttribute("aria-expanded", "true");
+      shelf.classList.add("has-open");
+
+      var spread = document.getElementById("spread-" + book.getAttribute("data-book"));
+      if (!spread) return;
+      function show() {
+        spread.hidden = false;
+        void spread.offsetWidth;
+        spread.classList.add("is-open");
+        if (window.innerWidth < 700) {
+          spread.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+        }
+      }
+      if (reduce) show(); else setTimeout(show, 280);
+    }
+
+    books.forEach(function (book) {
+      book.addEventListener("click", function () { open(book); });
+    });
+
+    document.querySelectorAll("[data-close]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var book = current;
+        closeAll();
+        if (book) book.focus();
+      });
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && current) {
+        var book = current;
+        closeAll();
+        book.focus();
+      }
+    });
+
+    document.querySelectorAll(".entry").forEach(function (entry) {
+      entry.addEventListener("click", function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        e.preventDefault();
+        var href = entry.getAttribute("href");
+        entry.classList.add("is-going");
+        setTimeout(function () { window.location.href = href; }, reduce ? 0 : 420);
+      });
+    });
+  })();
+</script>
 {% else %}
 <p class="empty-note">هنوز نوشته‌ای منتشر نشده است.</p>
 {% endif %}
